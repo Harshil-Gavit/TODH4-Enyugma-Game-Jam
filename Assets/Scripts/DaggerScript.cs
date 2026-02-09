@@ -10,7 +10,6 @@ public class DaggerScript : MonoBehaviour
    [SerializeField] private Animator daggerAnimator;
    [SerializeField] private PlayerScript playerScript;
    bool canPlay = true;
-   [SerializeField] private int snapSpeed = 10;
    [SerializeField] private Transform cameraRotation;
    [SerializeField] private GameObject portal;
    
