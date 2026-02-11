@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5819077713804744612}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 999173823481006612}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: -0}
+  m_LocalPosition: {x: 0, y: 0.121, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -127,7 +127,7 @@ GameObject:
   - component: {fileID: 70678228912768465}
   - component: {fileID: 7811038630104169271}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -252,7 +252,7 @@ GameObject:
   - component: {fileID: 2634514121336041350}
   m_Layer: 0
   m_Name: Body
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -568,11 +568,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92ce04705d792704b99d1e1cdf94f6ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DaggerScript
+<<<<<<< Updated upstream
   sceneNames:
   - past
   - future
   daggerAnimator: {fileID: 0}
   playerInput: {fileID: 132584252794390454}
+=======
+  daggerAnimator: {fileID: 177543173754515445}
+  playerScript: {fileID: 3365610879428066103}
+  cameraRotation: {fileID: 3451471482638736739}
+  portal: {fileID: 7370400358924184653, guid: f9a4ca41ddf1eb245bed951312e0807e, type: 3}
+>>>>>>> Stashed changes
 --- !u!95 &177543173754515445
 Animator:
   serializedVersion: 7
@@ -581,7 +588,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8567598092000486537}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: df5fedad7020c594db20fee38d453b7a, type: 2}
   m_CullingMode: 0
