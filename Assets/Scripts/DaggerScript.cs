@@ -1,12 +1,7 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-
 
 public class DaggerScript : MonoBehaviour
 {
-   public string[] sceneNames = {"past","future"};
-   public static int NextScene = 0;
    [SerializeField] private Animator daggerAnimator;
    [SerializeField] private PlayerScript playerScript;
    bool canPlay = true;
