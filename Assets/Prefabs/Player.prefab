@@ -50,10 +50,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   rb: {fileID: 5819077713804744612}
   cameraHandler: {fileID: 3451471482638736739}
-  daggerScript: {fileID: 0}
+  daggerScript: {fileID: 6277732973639964018}
   speed: 5
   mouseSensitivity: 0.15
   maxLookAngle: 80
+  playerInput: {fileID: 132584252794390454}
   move: {fileID: 7709304656178957561, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
   look: {fileID: -3370836805092744671, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
   sprint: {fileID: -8941237024715435750, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
@@ -532,7 +533,6 @@ GameObject:
   - component: {fileID: 4154257907035986679}
   - component: {fileID: 6277732973639964018}
   - component: {fileID: 177543173754515445}
-  - component: {fileID: 3051124200770282702}
   m_Layer: 0
   m_Name: Dagger
   m_TagString: Untagged
@@ -568,18 +568,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92ce04705d792704b99d1e1cdf94f6ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DaggerScript
-<<<<<<< Updated upstream
-  sceneNames:
-  - past
-  - future
-  daggerAnimator: {fileID: 0}
-  playerInput: {fileID: 132584252794390454}
-=======
   daggerAnimator: {fileID: 177543173754515445}
   playerScript: {fileID: 3365610879428066103}
   cameraRotation: {fileID: 3451471482638736739}
   portal: {fileID: 7370400358924184653, guid: f9a4ca41ddf1eb245bed951312e0807e, type: 3}
->>>>>>> Stashed changes
+  daggerAnimator: {fileID: 177543173754515445}
+  playerScript: {fileID: 3365610879428066103}
 --- !u!95 &177543173754515445
 Animator:
   serializedVersion: 7
@@ -602,52 +596,3 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!23 &3051124200770282702
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8567598092000486537}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
