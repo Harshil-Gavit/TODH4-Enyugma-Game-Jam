@@ -18,13 +18,13 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private float maxLookAngle = 80f;
 
     [Header("Input References")]
+    [SerializeField] public PlayerInput playerInput;
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference look;
     [SerializeField] private InputActionReference sprint;
     [SerializeField] private InputActionReference daggerUsed;
     
     private bool isSprinting;
-    private bool canUse = true;
 
     private Vector2 moveInput;
     private Vector2 lookInput;
@@ -64,8 +64,7 @@ public class PlayerScript : MonoBehaviour
 
         if (daggerUsed.action.WasPressedThisFrame())
         {
-            Debug.Log("dagger in player script");
-            daggerScript.UsedDagger();
+            daggerScript.DaggerUsedStart();
         }
 
     }
@@ -88,6 +87,16 @@ public class PlayerScript : MonoBehaviour
         Vector3 moveDirection = transform.forward * moveInput.y + transform.right * moveInput.x;
 
         rb.AddForce(moveDirection * (speed * sprintMultiplier), ForceMode.VelocityChange);
+    }
+
+    public void DisableInput()
+    {
+        playerInput.enabled = false;
+    }
+
+    public void EnableInput()
+    {
+        playerInput.enabled = true;
     }
     
 
