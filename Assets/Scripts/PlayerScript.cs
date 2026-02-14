@@ -7,6 +7,7 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform cameraHandler;
     [SerializeField] DaggerScript daggerScript;
+    [SerializeField] private DialogScript dialogScript;
 
     [Header("Movement")]
     [SerializeField] private float speed = 5f;
@@ -22,6 +23,8 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private InputActionReference look;
     [SerializeField] private InputActionReference sprint;
     [SerializeField] private InputActionReference daggerUsed;
+    [SerializeField] private InputActionReference nextLineAction;
+
     
     private bool isSprinting;
 
@@ -64,6 +67,11 @@ public class PlayerScript : MonoBehaviour
         if (daggerUsed.action.WasPressedThisFrame())
         {
             daggerScript.DaggerUsedStart();
+        }
+        
+        if (nextLineAction.action.WasPerformedThisFrame())
+        {
+            dialogScript.SkipLine();
         }
 
     }

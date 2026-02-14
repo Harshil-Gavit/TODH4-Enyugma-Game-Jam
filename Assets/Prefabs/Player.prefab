@@ -529,14 +529,16 @@ MonoBehaviour:
   rb: {fileID: 6565913397621900482}
   cameraHandler: {fileID: 1841865214877809411}
   daggerScript: {fileID: 5172255751414244723}
-  speed: 5
-  mouseSensitivity: 0.15
+  dialogScript: {fileID: 0}
+  speed: 2
+  mouseSensitivity: 1
   maxLookAngle: 30
   playerInput: {fileID: 3127269996447768546}
   move: {fileID: 7709304656178957561, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
   look: {fileID: -3370836805092744671, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
   sprint: {fileID: -8941237024715435750, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
   daggerUsed: {fileID: 8582167943559856535, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
+  nextLineAction: {fileID: -6887531044838869597, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
 --- !u!114 &3127269996447768546
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -564,7 +566,7 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: movementAction
+  m_DefaultActionMap: a1dbc686-8adf-4956-9acc-bd42a936e21c
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 4694373459360735045}
 --- !u!54 &6565913397621900482
@@ -576,7 +578,7 @@ Rigidbody:
   m_GameObject: {fileID: 6522666709457695705}
   serializedVersion: 5
   m_Mass: 60
-  m_LinearDamping: 0
+  m_LinearDamping: 10
   m_AngularDamping: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
