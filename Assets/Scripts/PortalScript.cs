@@ -9,11 +9,15 @@ public class PortalScript : MonoBehaviour
     private static int _nextScene = 0;
     
     [SerializeField] private Animator portalAnimator;
-
+    [SerializeField] private AudioSource portalCreated;
+    [SerializeField] private AudioSource portalOpened;
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
+            portalCreated.Stop();
+            portalOpened.Play();
             ExpandPortal();
             StartCoroutine(ChangeScene());
         }
@@ -21,7 +25,6 @@ public class PortalScript : MonoBehaviour
     
     private void ExpandPortal()
     {
-        Debug.Log("Expanding Portal");
         portalAnimator.Play("PortalExpand");
     }
 
