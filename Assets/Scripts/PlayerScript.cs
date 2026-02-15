@@ -58,7 +58,8 @@ public class PlayerScript : MonoBehaviour
     void Update()
     {
        InputReading();
-       MouseLook(); 
+       if(!isGamePaused)
+           MouseLook(); 
     }
 
     void FixedUpdate()
