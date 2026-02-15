@@ -7,6 +7,7 @@ public class DialogScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textComponent;
     [SerializeField] private string[] lines;
     [SerializeField] private float textSpeed;
+    [SerializeField] private float lineDelay = 1f;
     
     
     
@@ -32,6 +33,9 @@ public class DialogScript : MonoBehaviour
             textComponent.text += c;
             yield return new WaitForSeconds(textSpeed);
         }
+        yield return new WaitForSeconds(lineDelay);
+
+        NextLine();
     }
 
     private void NextLine()
@@ -50,15 +54,12 @@ public class DialogScript : MonoBehaviour
 
     public void SkipLine()
     {
-        Debug.Log("1st If");
         if (textComponent.text == lines[index])
         {
-            Debug.Log("2nd If");
             NextLine();
         }
         else
         {
-            Debug.Log("Else");
             StopAllCoroutines();
             textComponent.text = lines[index];
         }

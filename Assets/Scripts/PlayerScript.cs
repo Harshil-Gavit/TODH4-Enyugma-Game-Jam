@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -14,7 +15,8 @@ public class PlayerScript : MonoBehaviour
     private float sprintMultiplier = 1;
     
     [Header("Look")]
-    [SerializeField] private float mouseSensitivity = 0.15f;
+    [SerializeField] private float mouseSensitivity = 0.1f;
+    [SerializeField] private float controllerSensitivity = 3f;
     [SerializeField] private float maxLookAngle = 80f;
 
     [Header("Input References")]
@@ -24,7 +26,14 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private InputActionReference sprint;
     [SerializeField] private InputActionReference daggerUsed;
     [SerializeField] private InputActionReference nextLineAction;
+    [SerializeField] private InputActionReference pauseButtonAction;
 
+    [FormerlySerializedAs("PauseMenuUI")]
+    [Header("UI")] 
+    [SerializeField] private GameObject pauseMenuUI;
+    private static bool isGamePaused = false;
+    
+    
     
     private bool isSprinting;
 
@@ -41,6 +50,9 @@ public class PlayerScript : MonoBehaviour
         Cursor.visible = false;
 
         yaw = transform.eulerAngles.y;
+        
+        pauseMenuUI.SetActive(false);
+        Time.timeScale = 1f;
     }
 
     void Update()
@@ -74,13 +86,33 @@ public class PlayerScript : MonoBehaviour
             dialogScript.SkipLine();
         }
 
+        if (pauseButtonAction.action.WasPressedThisFrame())
+        {
+            if (isGamePaused)
+            {
+                GameResume();
+            }
+            else
+            {
+                GamePause();
+            }
+        }
+
     }
     
     void MouseLook()
     {
+        float sensitivity = mouseSensitivity;
+        if (look && look.action != null && look.action.activeControl != null)
+        {
+            if (look.action.activeControl.device is UnityEngine.InputSystem.Gamepad)
+            {
+                sensitivity = controllerSensitivity * Time.deltaTime;
+            }
+        }
         // Mouse look
-        yaw += lookInput.x * mouseSensitivity;
-        pitch -= lookInput.y * mouseSensitivity;
+        yaw += lookInput.x * sensitivity;
+        pitch -= lookInput.y * sensitivity;
         pitch = Mathf.Clamp(pitch, -maxLookAngle, maxLookAngle);
 
         // Apply camera pitch
@@ -105,6 +137,23 @@ public class PlayerScript : MonoBehaviour
     {
         playerInput.enabled = true;
     }
-    
+
+    public void GamePause()
+    {
+        pauseMenuUI.SetActive(true);
+        Time.timeScale = 0f;
+        isGamePaused = true;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    public void GameResume()
+    {
+        pauseMenuUI.SetActive(false);
+        Time.timeScale = 1f;
+        isGamePaused = false;
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
 
 }

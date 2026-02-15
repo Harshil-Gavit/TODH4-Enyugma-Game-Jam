@@ -1,14 +1,16 @@
+using System.Collections;
 using UnityEngine;
 
 public class DaggerScript : MonoBehaviour
 {
    [SerializeField] private Animator daggerAnimator;
    [SerializeField] private PlayerScript playerScript;
-   bool canPlay = true;
    [SerializeField] private Transform cameraRotation;
    [SerializeField] private GameObject portal;
+   [SerializeField] private GameObject cannotUseNow;
    
-   private bool canUse = true;
+   public bool canUse = true;
+   bool canPlay = true;
    
 
    public void DaggerUsedStart()
@@ -23,6 +25,10 @@ public class DaggerScript : MonoBehaviour
             Instantiate(portal, transform.position + transform.forward * 2f, transform.rotation);
             canUse = false;
          }
+         else
+         {
+            StartCoroutine(cannotUseText());
+         }
       }
       
       // SceneManager.LoadScene(sceneNames[NextScene]);
@@ -34,5 +40,12 @@ public class DaggerScript : MonoBehaviour
    {
       playerScript.EnableInput();
       canPlay = true;
+   }
+
+   IEnumerator cannotUseText()
+   {
+      cannotUseNow.SetActive(true);
+       yield return new WaitForSeconds(2f);
+       cannotUseNow.SetActive(false);
    }
 }
