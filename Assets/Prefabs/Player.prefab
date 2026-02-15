@@ -50,6 +50,8 @@ MonoBehaviour:
   playerScript: {fileID: 1197271163812468022}
   cameraRotation: {fileID: 1841865214877809411}
   portal: {fileID: 7370400358924184653, guid: f9a4ca41ddf1eb245bed951312e0807e, type: 3}
+  cannotUseNow: {fileID: 0}
+  canUse: 0
 --- !u!95 &6395091442239354019
 Animator:
   serializedVersion: 7
@@ -531,7 +533,8 @@ MonoBehaviour:
   daggerScript: {fileID: 5172255751414244723}
   dialogScript: {fileID: 0}
   speed: 2
-  mouseSensitivity: 1
+  mouseSensitivity: 0.3
+  controllerSensitivity: 150
   maxLookAngle: 30
   playerInput: {fileID: 3127269996447768546}
   move: {fileID: 7709304656178957561, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
@@ -539,6 +542,8 @@ MonoBehaviour:
   sprint: {fileID: -8941237024715435750, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
   daggerUsed: {fileID: 8582167943559856535, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
   nextLineAction: {fileID: -6887531044838869597, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
+  pauseButtonAction: {fileID: 7213096170333285227, guid: 01fdd2f352d1e91438eb0496dd8cd9ec, type: 3}
+  pauseMenuUI: {fileID: 0}
 --- !u!114 &3127269996447768546
 MonoBehaviour:
   m_ObjectHideFlags: 0

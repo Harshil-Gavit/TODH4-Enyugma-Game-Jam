@@ -91,11 +91,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialog
   textComponent: {fileID: 5949505932393340675}
   lines:
-  - This is line 1
-  - here will be line 2
-  - I can add more and more and more and more
-  - I can Skip lines
-  textSpeed: 0.3
+  - Ok, I found the Whetstone
+  - I think Now I Need to Forge the Knife in the Oven
+  - I can Now use the Dagger to go to another Time Period
+  textSpeed: 0.2
+  lineDelay: 1
 --- !u!1 &7171107281551803748
 GameObject:
   m_ObjectHideFlags: 0

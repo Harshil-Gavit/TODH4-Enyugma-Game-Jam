@@ -3,7 +3,7 @@
     "name": "PlayerInput",
     "maps": [
         {
-            "name": "movementAction",
+            "name": "PlayerInputAction",
             "id": "a1dbc686-8adf-4956-9acc-bd42a936e21c",
             "actions": [
                 {
@@ -46,6 +46,15 @@
                     "name": "daggerUsed",
                     "type": "Button",
                     "id": "d7c7f2e7-175c-4d2f-b731-068035a087b6",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "200f56c1-b6c5-419c-973b-a9d28c62a771",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -292,6 +301,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "daggerUsed",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7eed0303-5643-4d02-b60a-59ccd3d41433",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d5fa889d-dcb6-4847-89ea-6dad66471197",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
