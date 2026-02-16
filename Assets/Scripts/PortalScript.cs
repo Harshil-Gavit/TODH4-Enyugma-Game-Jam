@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -9,11 +10,24 @@ public class PortalScript : MonoBehaviour
     private static int _nextScene = 0;
     
     [SerializeField] private Animator portalAnimator;
+    [SerializeField] private AudioSource portalCreated;
+    [SerializeField] private AudioSource portalOpened;
+    
+    private void Awake()
+    {
+        StartCoroutine(AutoPortal());
+    }
 
+    
+
+    
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
+            portalCreated.Stop();
+            portalOpened.Play();
             ExpandPortal();
             StartCoroutine(ChangeScene());
         }
@@ -21,7 +35,6 @@ public class PortalScript : MonoBehaviour
     
     private void ExpandPortal()
     {
-        Debug.Log("Expanding Portal");
         portalAnimator.Play("PortalExpand");
     }
 
@@ -29,6 +42,11 @@ public class PortalScript : MonoBehaviour
     {
         yield return new WaitForSeconds(5f);
         SceneManager.LoadScene(sceneNames[_nextScene]);
+    }
+    IEnumerator AutoPortal()
+    {
+        yield return new WaitForSeconds(5f);
+        ExpandPortal();
     }
     
 }

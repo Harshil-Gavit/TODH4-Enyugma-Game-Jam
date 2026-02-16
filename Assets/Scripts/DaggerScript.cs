@@ -8,6 +8,7 @@ public class DaggerScript : MonoBehaviour
    [SerializeField] private Transform cameraRotation;
    [SerializeField] private GameObject portal;
    [SerializeField] private GameObject cannotUseNow;
+   [SerializeField] private AudioSource cannotUseDaggerSFX;
    
    public bool canUse = true;
    bool canPlay = true;
@@ -27,6 +28,8 @@ public class DaggerScript : MonoBehaviour
          }
          else
          {
+            StopAllCoroutines();
+            cannotUseDaggerSFX.Play();
             StartCoroutine(cannotUseText());
          }
       }
