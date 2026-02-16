@@ -3,10 +3,6 @@
   <component name="ChangeListManager">
     <list default="true" id="922595ef-b163-4733-8442-7484f4bfe38b" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TODH4-Enyugma-Game-Jam/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TODH4-Enyugma-Game-Jam/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/portal.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/portal.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/DaggerScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/DaggerScript.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PortalScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PortalScript.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,7 +34,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "Menu/UI",
+    "git-widget-placeholder": "lighting",
     "ignore.virus.scanning.warn.message": "true",
     "vue.rearranger.settings.migration": "true"
   }
@@ -95,6 +91,7 @@
       <workItem from="1770732696714" duration="3376000" />
       <workItem from="1771078026885" duration="4305000" />
       <workItem from="1771135137629" duration="8607000" />
+      <workItem from="1771249944879" duration="659000" />
     </task>
     <servers />
   </component>
