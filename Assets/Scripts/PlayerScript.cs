@@ -69,6 +69,8 @@ public class PlayerScript : MonoBehaviour
         PlayerMovement();
         
     }
+    
+    
     void InputReading()
     {
         moveInput = move.action.ReadValue<Vector2>();
@@ -154,6 +156,11 @@ public class PlayerScript : MonoBehaviour
         isGamePaused = false;
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+    }
+    
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 
 }
