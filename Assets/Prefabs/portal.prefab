@@ -504,7 +504,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PortalScript
   sceneNames:
-  - present
+  - Present
   - future
   portalAnimator: {fileID: 4496457889042660287}
   portalCreated: {fileID: 6699591012756505096}

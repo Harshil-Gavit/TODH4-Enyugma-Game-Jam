@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class WhetstoneScript : MonoBehaviour
 {
-    [SerializeField] private GameObject afterWhetstoneDialogue;
     [SerializeField] DaggerScript daggerScript;
     private void OnTriggerEnter(Collider other)
     {
@@ -11,7 +10,6 @@ public class WhetstoneScript : MonoBehaviour
             {
                 Destroy(gameObject);
                 daggerScript.canUse = true;
-                afterWhetstoneDialogue.SetActive(true);
             }
         }
     }
