@@ -1,16 +1,14 @@
+using System;
 using UnityEngine;
 
-public class Kni : MonoBehaviour
+public class KnifePickupScript : MonoBehaviour, IInteractable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] GameObject knifePickupText;
+    [SerializeField] private GameObject knife;
 
-    // Update is called once per frame
-    void Update()
+    public void Interact()
     {
-        
+        knife.SetActive(true);
+        Destroy(gameObject);
     }
 }

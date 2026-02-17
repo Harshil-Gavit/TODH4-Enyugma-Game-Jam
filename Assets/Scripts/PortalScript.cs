@@ -6,9 +6,6 @@ using System.Collections;
 public class PortalScript : MonoBehaviour
 {
     
-    public string[] sceneNames = {"past","future"};
-    private static int _nextScene = 0;
-    
     [SerializeField] private Animator portalAnimator;
     [SerializeField] private AudioSource portalCreated;
     [SerializeField] private AudioSource portalOpened;
@@ -41,7 +38,7 @@ public class PortalScript : MonoBehaviour
     IEnumerator ChangeScene()
     {
         yield return new WaitForSeconds(5f);
-        SceneManager.LoadScene(sceneNames[_nextScene]);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
     IEnumerator AutoPortal()
     {

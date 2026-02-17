@@ -4,6 +4,8 @@ using UnityEngine.Serialization;
 
 public class PlayerScript : MonoBehaviour
 {
+
+
     [Header("References")]
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform cameraHandler;
@@ -13,6 +15,10 @@ public class PlayerScript : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float speed = 5f;
     private float sprintMultiplier = 1;
+    [SerializeField] float jumpForce = 500f; 
+    [SerializeField] LayerMask groundLayer;  
+    [SerializeField] Transform groundCheck;  
+    [SerializeField] float groundCheckDistance = 0.1f;
     
     [Header("Look")]
     [SerializeField] private float mouseSensitivity = 0.1f;
@@ -22,16 +28,18 @@ public class PlayerScript : MonoBehaviour
     [Header("Input References")]
     [SerializeField] public PlayerInput playerInput;
     [SerializeField] private InputActionReference move;
+    [SerializeField] private InputActionReference jump;
     [SerializeField] private InputActionReference look;
     [SerializeField] private InputActionReference sprint;
     [SerializeField] private InputActionReference daggerUsed;
-    [SerializeField] private InputActionReference nextLineAction;
     [SerializeField] private InputActionReference pauseButtonAction;
-
-    [FormerlySerializedAs("PauseMenuUI")]
+    [SerializeField] private InputActionReference interact;
+    
     [Header("UI")] 
     [SerializeField] private GameObject pauseMenuUI;
     private static bool isGamePaused = false;
+    [SerializeField] private float interactDistance = 3f;
+    [SerializeField] private LayerMask interactLayer;
     
     
     
@@ -83,10 +91,11 @@ public class PlayerScript : MonoBehaviour
         {
             daggerScript.DaggerUsedStart();
         }
-        
-        if (nextLineAction.action.WasPerformedThisFrame())
+
+        if (jump.action.WasPressedThisFrame() && IsGrounded())
         {
-            dialogScript.SkipLine();
+            Debug.Log("Jump");
+            rb.AddForce(Vector2.up * jumpForce, ForceMode.VelocityChange);
         }
 
         if (pauseButtonAction.action.WasPressedThisFrame())
@@ -99,6 +108,12 @@ public class PlayerScript : MonoBehaviour
             {
                 GamePause();
             }
+        }
+        
+        if (interact.action.WasPressedThisFrame())
+        {
+            Debug.Log("Interact");
+            TryInteract();
         }
 
     }
@@ -129,6 +144,11 @@ public class PlayerScript : MonoBehaviour
         Vector3 moveDirection = transform.forward * moveInput.y + transform.right * moveInput.x;
 
         rb.AddForce(moveDirection * (speed * sprintMultiplier), ForceMode.VelocityChange);
+        
+        if (rb.linearVelocity.y < 0)
+        {
+            rb.linearVelocity += Vector3.up * (Physics.gravity.y * 10f * Time.fixedDeltaTime);
+        }
     }
 
     public void DisableInput()
@@ -163,5 +183,41 @@ public class PlayerScript : MonoBehaviour
     {
         Application.Quit();
     }
+    
+    private bool IsGrounded()
+        {
+            RaycastHit hit;
+            if (Physics.Raycast(groundCheck.position, Vector3.down, out hit, groundCheckDistance, groundLayer))
+                return true;
+            else
+                return false;
+        }
+    
+    void OnDrawGizmosSelected()
+    {
+        if (groundCheck != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawRay(groundCheck.position, Vector3.down * groundCheckDistance);
+        }
+    }
+    
+    private void TryInteract()
+    {
+        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, interactDistance, interactLayer))
+        {
+            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+
+            if (interactable != null)
+            {
+                interactable.Interact();
+            }
+        }
+        Debug.Log("Hit: " + hit.collider.name);
+    }
+
 
 }
