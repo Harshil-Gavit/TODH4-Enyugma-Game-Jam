@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
+using TMPro;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -10,7 +11,7 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform cameraHandler;
     [SerializeField] DaggerScript daggerScript;
-    [SerializeField] private DialogScript dialogScript;
+    [SerializeField] private GameObject dagger;
 
     [Header("Movement")]
     [SerializeField] private float speed = 5f;
@@ -34,12 +35,17 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private InputActionReference daggerUsed;
     [SerializeField] private InputActionReference pauseButtonAction;
     [SerializeField] private InputActionReference interact;
+    [SerializeField] private InputActionReference hintAction;
     
     [Header("UI")] 
     [SerializeField] private GameObject pauseMenuUI;
+    [SerializeField] private GameObject hintTab;
     private static bool isGamePaused = false;
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private LayerMask interactLayer;
+    [SerializeField] private TextMeshProUGUI hintText;
+    [SerializeField] private string[] hints;
+    [SerializeField] int hintIndex = 0;
     
     
     
@@ -50,9 +56,11 @@ public class PlayerScript : MonoBehaviour
 
     private float yaw;
     private float pitch;
+    private Camera myCamera;
 
     void Start()
     {
+        myCamera = Camera.main;
         // Lock & hide cursor
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -68,6 +76,7 @@ public class PlayerScript : MonoBehaviour
        InputReading();
        if(!isGamePaused)
            MouseLook(); 
+       HintTextDisplay();
     }
 
     void FixedUpdate()
@@ -80,6 +89,7 @@ public class PlayerScript : MonoBehaviour
     }
     
     
+    // ReSharper disable Unity.PerformanceAnalysis
     void InputReading()
     {
         moveInput = move.action.ReadValue<Vector2>();
@@ -87,7 +97,7 @@ public class PlayerScript : MonoBehaviour
         isSprinting = sprint.action.IsPressed();
         sprintMultiplier = isSprinting ? 1.5f : 1f;     //Check if player is sprinting the assign value to Sprint Multiplier    
 
-        if (daggerUsed.action.WasPressedThisFrame())
+        if (daggerUsed.action.WasPressedThisFrame() && dagger.activeInHierarchy )
         {
             daggerScript.DaggerUsedStart();
         }
@@ -112,9 +122,13 @@ public class PlayerScript : MonoBehaviour
         
         if (interact.action.WasPressedThisFrame())
         {
-            Debug.Log("Interact");
             TryInteract();
         }
+
+        if (hintAction.action.IsPressed())
+            hintTab.SetActive(true);
+        else
+            hintTab.SetActive(false);
 
     }
     
@@ -142,8 +156,9 @@ public class PlayerScript : MonoBehaviour
     {    
         // Movement relative to player facing
         Vector3 moveDirection = transform.forward * moveInput.y + transform.right * moveInput.x;
-
+        
         rb.AddForce(moveDirection * (speed * sprintMultiplier), ForceMode.VelocityChange);
+        
         
         if (rb.linearVelocity.y < 0)
         {
@@ -193,21 +208,13 @@ public class PlayerScript : MonoBehaviour
                 return false;
         }
     
-    void OnDrawGizmosSelected()
-    {
-        if (groundCheck != null)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawRay(groundCheck.position, Vector3.down * groundCheckDistance);
-        }
-    }
     
     private void TryInteract()
     {
-        Ray ray = new Ray(Camera.main.transform.position, Camera.main.transform.forward);
+        Ray ray = new Ray(myCamera.transform.position, myCamera.transform.forward);
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, interactDistance, interactLayer))
+        if (Physics.SphereCast(ray, .5f, out hit, interactDistance, interactLayer))
         {
             IInteractable interactable = hit.collider.GetComponent<IInteractable>();
 
@@ -216,8 +223,11 @@ public class PlayerScript : MonoBehaviour
                 interactable.Interact();
             }
         }
-        Debug.Log("Hit: " + hit.collider.name);
     }
 
+    void HintTextDisplay()
+    {
+        hintText.text = hints[hintIndex];
+    }
 
 }
