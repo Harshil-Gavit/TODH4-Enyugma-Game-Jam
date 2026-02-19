@@ -3,9 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="8e7c1569-3763-4ac3-84fc-2445862c6a6c" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.TODH4-Enyugma-Game-Jam/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.TODH4-Enyugma-Game-Jam/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Player.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/SampleScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CommonInteractScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CommonInteractScript.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Present.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Present.unity" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -14,6 +12,9 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Library/PackageCache/com.unity.render-pipelines.universal@a6e30d1f59f5/Shaders/Lit.shader" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
@@ -82,6 +83,8 @@
       <workItem from="1771393480256" duration="4479000" />
       <workItem from="1771404215348" duration="3264000" />
       <workItem from="1771488385919" duration="611000" />
+      <workItem from="1771507791326" duration="581000" />
+      <workItem from="1771510150484" duration="315000" />
     </task>
     <servers />
   </component>
