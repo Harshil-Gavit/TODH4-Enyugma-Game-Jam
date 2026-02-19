@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
-using TMPro;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -43,11 +42,6 @@ public class PlayerScript : MonoBehaviour
     private static bool isGamePaused = false;
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private LayerMask interactLayer;
-    [SerializeField] private TextMeshProUGUI hintText;
-    [SerializeField] private string[] hints;
-    [SerializeField] int hintIndex = 0;
-    
-    
     
     private bool isSprinting;
 
@@ -76,7 +70,6 @@ public class PlayerScript : MonoBehaviour
        InputReading();
        if(!isGamePaused)
            MouseLook(); 
-       HintTextDisplay();
     }
 
     void FixedUpdate()
@@ -225,9 +218,6 @@ public class PlayerScript : MonoBehaviour
         }
     }
 
-    void HintTextDisplay()
-    {
-        hintText.text = hints[hintIndex];
-    }
+    
 
 }

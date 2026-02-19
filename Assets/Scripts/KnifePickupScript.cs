@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class KnifePickupScript : MonoBehaviour, IInteractable
 {
-    [SerializeField] GameObject knifePickupText;
     [SerializeField] private GameObject knife;
 
     public void Interact()
