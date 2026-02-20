@@ -1379,7 +1379,7 @@ MonoBehaviour:
     m_Bits: 64
   groundCheck: {fileID: 8561004305006874714}
   groundCheckDistance: 1
-  mouseSensitivity: 0.3
+  mouseSensitivity: 0.2
   controllerSensitivity: 150
   maxLookAngle: 30
   playerInput: {fileID: 3127269996447768546}
