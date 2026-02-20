@@ -162,6 +162,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50e8eedf311dded4b94efdf4748a00ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CommonInteractScript
+  text: {fileID: 526172187}
+  nextHint: Pick up and Use the Dagger\n(Press R)
   enableObj:
   - {fileID: 2107176436}
   - {fileID: 1930466587}
@@ -173,11 +175,11 @@ MonoBehaviour:
   disableObj:
   - {fileID: 2107176436}
   disableSeconds:
-  - 10
+  - 5
   destroyObj:
   - {fileID: 6355567}
   destroySeconds:
-  - 10
+  - 5
 --- !u!1 &7245066
 GameObject:
   m_ObjectHideFlags: 0
@@ -894,6 +896,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50e8eedf311dded4b94efdf4748a00ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CommonInteractScript
+  text: {fileID: 526172187}
+  nextHint: Open Box
   enableObj:
   - {fileID: 470427986}
   - {fileID: 2093892797}
@@ -1716,6 +1720,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50e8eedf311dded4b94efdf4748a00ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CommonInteractScript
+  text: {fileID: 526172187}
+  nextHint: Interact with dagger to progress
   enableObj:
   - {fileID: 20330969}
   - {fileID: 6355567}
@@ -1912,6 +1918,17 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0021957408, y: 0.0025000027, z: 0.00009999999}
   m_Center: {x: 0.0005478738, y: 4.6199203e-23, z: -0.0000000037252903}
+--- !u!114 &526172187 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5160262167788186198, guid: 6af0da8d489e2034ba01467e6a835dc2, type: 3}
+  m_PrefabInstance: {fileID: 1204392089}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &531317112
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3879,9 +3896,17 @@ PrefabInstance:
       propertyPath: speed
       value: 1.5
       objectReference: {fileID: 0}
-    - target: {fileID: 2548081497144838358, guid: 6af0da8d489e2034ba01467e6a835dc2, type: 3}
+    - target: {fileID: 1922753989642517697, guid: 6af0da8d489e2034ba01467e6a835dc2, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2548081497144838358, guid: 6af0da8d489e2034ba01467e6a835dc2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5160262167788186198, guid: 6af0da8d489e2034ba01467e6a835dc2, type: 3}
+      propertyPath: m_text
+      value: Pickup the letter at the door.
       objectReference: {fileID: 0}
     - target: {fileID: 5172255751414244723, guid: 6af0da8d489e2034ba01467e6a835dc2, type: 3}
       propertyPath: canUse

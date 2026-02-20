@@ -1,8 +1,11 @@
 using UnityEngine;
 using System.Collections;
+using TMPro;
 
 public class CommonInteractScript : MonoBehaviour, IInteractable
 {
+    [SerializeField] private TextMeshProUGUI text;
+    [SerializeField] private string nextHint;
     [SerializeField] private GameObject[] enableObj;
     [SerializeField] private float[] enableSeconds;
     
@@ -13,6 +16,7 @@ public class CommonInteractScript : MonoBehaviour, IInteractable
     [SerializeField] private float[] destroySeconds;
     public void Interact()
     {
+        text.text = nextHint;
         int enableCount = Mathf.Min(enableObj.Length, enableSeconds.Length);
         int disableCount = Mathf.Min(enableObj.Length, disableSeconds.Length);
         int destroyCount = Mathf.Min(destroyObj.Length, destroySeconds.Length);
