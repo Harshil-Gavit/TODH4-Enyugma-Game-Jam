@@ -175,11 +175,11 @@ MonoBehaviour:
   disableObj:
   - {fileID: 2107176436}
   disableSeconds:
-  - 5
+  - 20
   destroyObj:
   - {fileID: 6355567}
   destroySeconds:
-  - 5
+  - 20
 --- !u!1 &7245066
 GameObject:
   m_ObjectHideFlags: 0
@@ -6519,7 +6519,11 @@ MonoBehaviour:
   textComponent: {fileID: 1339825569}
   lines:
   - 1 Week Later...
-  - 'Alright I have figured it out now . '
+  - Alright I have figured it out now.
+  - This dagger... It can make time portals...
+  - I just need to go where it takes me.
+  - It needs Lithic core from the past.
+  - And flame from eternal fire of the Future.
   textSpeed: 0.05
   lineDelay: 1
 --- !u!114 &1930466590
@@ -6745,10 +6749,10 @@ MonoBehaviour:
   textComponent: {fileID: 1433833017}
   lines:
   - Sidan,
-  - During our recent excavations, our team recovered an ancient dagger bearing cryptic,
-    isolated inscriptions
-  - that have defied all our standard attempts at interpretation. Our internal linguistic
-    teams have failed to identify the script.
+  - During our recent excavations, our team recovered an ancient dagger bearing text
+    in an undeciphered text.
+  - You should've received the Dagger by now.
+  - We need you to decipher it. Only someone with your skill can do it.
   textSpeed: 0.01
   lineDelay: 1
 --- !u!114 &2093892800
