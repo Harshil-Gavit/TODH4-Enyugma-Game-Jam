@@ -118,15 +118,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 9.016666
         value: {x: 14.2, y: 0, z: 12}
-        inSlope: {x: 6.315786, y: 0, z: 0}
-        outSlope: {x: 6.315786, y: 0, z: 0}
+        inSlope: {x: 6.0759497, y: 0, z: 0}
+        outSlope: {x: 6.0759497, y: 0, z: 0}
         tangentMode: 0
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 10.033334
-        value: {x: 21.22, y: 0, z: 11.28}
+        time: 10.083333
+        value: {x: 22.29, y: 0, z: 11.3}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
@@ -171,7 +171,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 10.033334
+    m_StopTime: 10.083333
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -248,15 +248,15 @@ AnimationClip:
       - serializedVersion: 3
         time: 9.016666
         value: 14.2
-        inSlope: 6.315786
-        outSlope: 6.315786
+        inSlope: 6.0759497
+        outSlope: 6.0759497
         tangentMode: 136
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 10.033334
-        value: 21.22
+        time: 10.083333
+        value: 22.29
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -339,7 +339,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 10.033334
+        time: 10.083333
         value: 0
         inSlope: 0
         outSlope: 0
@@ -423,8 +423,8 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 10.033334
-        value: 11.28
+        time: 10.083333
+        value: 11.3
         inSlope: 0
         outSlope: 0
         tangentMode: 136
@@ -622,4 +622,11 @@ AnimationClip:
     flags: 0
   m_HasGenericRootTransform: 1
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 10.05
+    functionName: CarExplode
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
