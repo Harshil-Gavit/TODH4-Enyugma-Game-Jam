@@ -173,11 +173,11 @@ MonoBehaviour:
   disableObj:
   - {fileID: 2107176436}
   disableSeconds:
-  - 5
+  - 30
   destroyObj:
   - {fileID: 6355567}
   destroySeconds:
-  - 5
+  - 30
 --- !u!1 &7245066
 GameObject:
   m_ObjectHideFlags: 0
@@ -4679,8 +4679,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 50
-  m_fontSizeBase: 50
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6312,9 +6312,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialog
   textComponent: {fileID: 1339825569}
   lines:
-  - Time Skip
-  - Dagger Deciphered
-  textSpeed: 0.01
+  - 1 Week Later...
+  - 'Alright I have figured it out now . '
+  - 'But , the dagger can''t be used as intended yet , to utilize its full power
+    it needs to be powered by Lithic Cores from the past and then '
+  - dowsed into the pit of Eternal fire . Until then I have to try my luck with it.
+    Lets see how it goes...
+  - ' Without the beating stone and the consuming flame, '
+  textSpeed: 0.05
   lineDelay: 1
 --- !u!114 &1930466590
 MonoBehaviour:
@@ -6538,7 +6543,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialog
   textComponent: {fileID: 1433833017}
   lines:
-  - text
+  - Sidan,
+  - During our recent excavations, our team recovered an ancient dagger bearing cryptic,
+    isolated inscriptions
+  - that have defied all our standard attempts at interpretation. Our internal linguistic
+    teams have failed to identify the script.
   textSpeed: 0.01
   lineDelay: 1
 --- !u!114 &2093892800
