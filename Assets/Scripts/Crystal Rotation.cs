@@ -12,13 +12,14 @@ public class CrystalRotation : MonoBehaviour
         {
             transform.Rotate(10 * Time.deltaTime, 10 * Time.deltaTime, 10 * Time.deltaTime);
             crystalCollider.enabled = true;
-            daggerScript.canUse =  true;
+            
         }
             
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        
+        daggerScript.canUse =  true;
+        Destroy(gameObject);
     }
 }
