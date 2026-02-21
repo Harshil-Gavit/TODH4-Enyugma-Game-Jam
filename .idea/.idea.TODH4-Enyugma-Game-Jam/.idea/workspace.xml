@@ -2,9 +2,10 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="8e7c1569-3763-4ac3-84fc-2445862c6a6c" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/accidentScene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/accidentScene.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/last one(I).fbx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/last one(I).fbx.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Resources/PerformanceTestRunInfo.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Resources/PerformanceTestRunInfo.json.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Resources/PerformanceTestRunSettings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Resources/PerformanceTestRunSettings.json.meta" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,7 +34,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "Level-4",
+    "git-widget-placeholder": "Main2",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -88,6 +89,7 @@
       <workItem from="1771488385919" duration="611000" />
       <workItem from="1771507791326" duration="581000" />
       <workItem from="1771510150484" duration="315000" />
+      <workItem from="1771608422573" duration="8266000" />
     </task>
     <servers />
   </component>
